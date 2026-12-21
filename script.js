@@ -24,12 +24,12 @@ function renderGallery(){
  galleryCount.textContent=activePhotos.length+' '+(activePhotos.length===1?'photo':'photos');
  gallery.replaceChildren(...activePhotos.map((photo,index)=>{
   const button=document.createElement('button');button.type='button';button.className='photo'+(photo.wide?' wide':'');button.style.setProperty('--pos',photo.position);button.setAttribute('aria-label','Agrandir : '+photo.title);
-  const img=document.createElement('img');img.src=+photo.file;img.alt=photo.alt;img.loading='lazy';img.decoding='async';
+  const img=document.createElement('img');img.src=photo.file;img.alt=photo.alt;img.loading='lazy';img.decoding='async';
   const cap=document.createElement('span');cap.className='photo-caption';const text=document.createElement('span');const title=document.createElement('strong');title.textContent=photo.title;const sub=document.createElement('small');sub.textContent=categoryLabels[photo.category];text.append(title,sub);const expand=document.createElement('span');expand.className='expand';expand.setAttribute('aria-hidden','true');expand.textContent='+';cap.append(text,expand);button.append(img,cap);button.addEventListener('click',()=>openImage(index));return button;
  }));
 }
 function showImage(){
- const p=activePhotos[activeIndex];viewerImage.src=+p.file;viewerImage.alt=p.alt;viewerTitle.textContent=p.title;viewerCount.textContent=(activeIndex+1)+' / '+activePhotos.length;
+ const p=activePhotos[activeIndex];viewerImage.src=p.file;viewerImage.alt=p.alt;viewerTitle.textContent=p.title;viewerCount.textContent=(activeIndex+1)+' / '+activePhotos.length;
 }
 function openImage(index){previousFocus=document.activeElement;activeIndex=index;showImage();dialog.showModal();document.body.classList.add('modal-open');document.getElementById('viewer-close').focus();}
 function step(direction){activeIndex=(activeIndex+direction+activePhotos.length)%activePhotos.length;showImage();}
